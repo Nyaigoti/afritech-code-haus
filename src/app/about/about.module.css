@@ -33,6 +33,10 @@
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+.card h3 {
+  text-align: center;
+}
+
 .icon {
   font-size: 2.5rem;
   margin-bottom: var(--spacing-4);

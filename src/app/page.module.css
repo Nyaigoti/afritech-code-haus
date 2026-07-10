@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(circle at center, rgba(0, 229, 255, 0.05) 0%, transparent 70%);
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('/images/afritech_hero_bg.png') center/cover no-repeat;
   position: relative;
   overflow: hidden;
 }
@@ -29,6 +29,7 @@
   display: flex;
   gap: var(--spacing-4);
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .ecosystem {
@@ -37,13 +38,13 @@
 
 .ecosystemGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-8);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-6);
   margin-top: var(--spacing-12);
 }
 
 .ecosystemCard {
-  padding: var(--spacing-8);
+  padding: var(--spacing-6);
   text-align: center;
   transition: transform var(--transition-base);
 }
@@ -74,8 +75,8 @@
 
 .metricsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--spacing-8);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-4);
   text-align: center;
 }
 
@@ -103,7 +104,8 @@
 }
 
 .tagline {
-  font-size: 1.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.01em;
   color: var(--color-primary);
   font-weight: bold;
   margin-top: var(--spacing-6);
@@ -146,19 +148,55 @@
   background-color: var(--color-surface);
 }
 
-.partnersGrid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--spacing-12);
+.carouselContainer {
+  overflow: hidden;
+  width: 100%;
   margin-top: var(--spacing-12);
-  opacity: 0.7;
+  position: relative;
+}
+
+.carouselContainer::before,
+.carouselContainer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.carouselContainer::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-surface), transparent);
+}
+
+.carouselContainer::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-surface), transparent);
+}
+
+.carouselTrack {
+  display: flex;
+  gap: var(--spacing-12);
+  align-items: center;
+  width: max-content;
+  animation: scroll 20s linear infinite;
+}
+
+.carouselTrack:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - var(--spacing-12) / 2)); }
 }
 
 .partnerLogo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .contactCTA {

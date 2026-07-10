@@ -1,4 +1,5 @@
 import styles from './about.module.css';
+import Image from 'next/image';
 
 export const metadata = {
   title: 'About Us | Afritech Code Haus',
@@ -10,9 +11,9 @@ export default function About() {
     <>
       <header className={styles.hero}>
         <div className="container">
-          <h1>About <span className="text-gradient">Afritech</span></h1>
+          <h1>About <span className="text-gradient">AfriTech Code Haus</span></h1>
           <p>
-            We are an innovation ecosystem combining professional engineering solutions with empowering youth programs to build the future of Africa.
+            We are a technology engineering firm and an innovation ecosystem, delivering professional software solutions while actively developing Africa's next generation of tech talent.
           </p>
         </div>
       </header>
@@ -20,12 +21,12 @@ export default function About() {
       <section className={styles.section}>
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-            <h2>Our Story</h2>
+            <h2>Who We Are</h2>
             <p>
-              Afritech Code Haus was founded with a single, powerful idea: that Africa's future will be built by those who can harness technology to solve local and global challenges. What started as a dedicated software and embedded systems engineering firm has evolved into a comprehensive ecosystem. We realized that while we could build the solutions of today, we also needed to cultivate the innovators of tomorrow.
+              Afritech Code Haus is a technology partner for businesses, governments, and NGOs. We specialize in building reliable software and embedded systems that solve real-world problems. But we are more than just an engineering firm-we are a comprehensive innovation ecosystem.
             </p>
             <p>
-              Today, Afritech operates as a dual-engine organization. On one side, we deliver enterprise-grade engineering solutions for businesses, governments, and NGOs. On the other, we run the Afritech Young Innovators program and the Young African Innovators Summit, investing directly in the next generation.
+              We operate with a dual focus: delivering high-quality technical solutions for our clients today, while running hands-on youth programs like the Afritech Young Innovators and our annual Summit to train the leaders of tomorrow. By combining professional services with community empowerment, we help our partners achieve their goals and create lasting positive change across Africa.
             </p>
           </div>
         </div>
@@ -35,22 +36,19 @@ export default function About() {
         <div className="container">
           <div className={styles.grid}>
             <div className={styles.card}>
-              <div className={styles.icon}>🎯</div>
-              <h3>Our Mission</h3>
+              <h2>Our Mission</h2>
               <p>
                 To provide world-class software and embedded systems engineering while empowering African youth with the skills to innovate, build, and transform their communities.
               </p>
             </div>
             <div className={styles.card}>
-              <div className={styles.icon}>👁️</div>
-              <h3>Our Vision</h3>
+              <h2>Our Vision</h2>
               <p>
                 To be the leading catalyst for technological advancement across the continent, recognized for both our engineering excellence and our impact on future generations.
               </p>
             </div>
             <div className={styles.card}>
-              <div className={styles.icon}>💎</div>
-              <h3>Core Values</h3>
+              <h2>Core Values</h2>
               <ul style={{ listStyle: 'none', padding: 0, marginTop: '1rem', color: 'var(--color-text-muted)' }}>
                 <li style={{ marginBottom: '0.5rem' }}>✓ Excellence in Engineering</li>
                 <li style={{ marginBottom: '0.5rem' }}>✓ Empowering the Youth</li>
@@ -64,31 +62,58 @@ export default function About() {
 
       <section className={styles.section}>
         <div className="container">
+          <div className="text-center" style={{ maxWidth: '800px', margin: '0 auto' }}>
+            <h2>Our Ecosystem</h2>
+            <p>
+              Afritech Code Haus operates as a single, unified ecosystem. While our core business is delivering enterprise-grade engineering solutions, we seamlessly integrate our youth empowerment arm, the Afritech Young Innovators, and our environmental commitment, the Tree Planting CSR. The Young African Innovators Summit serves as the pinnacle event bringing this entire ecosystem together.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.bgSurface}`} style={{ backgroundColor: 'var(--color-surface)' }}>
+        <div className="container">
           <div className="text-center">
             <h2>Leadership Team</h2>
             <p>Meet the minds behind Afritech Code Haus.</p>
           </div>
-          
+
           <div className={styles.teamGrid}>
             <div className={styles.teamMember}>
-              <div className={styles.memberImage}>[Photo]</div>
+              <div className={styles.memberImage}><Image src="/images/ceo_portrait_1783437192407.png" alt="Jane Doe, Founder & CEO" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
               <div className={styles.memberName}>Jane Doe</div>
               <div className={styles.memberRole}>Founder & CEO</div>
             </div>
             <div className={styles.teamMember}>
-              <div className={styles.memberImage}>[Photo]</div>
+              <div className={styles.memberImage}><Image src="/images/engineer_portrait_1783437228795.png" alt="John Smith, Head of Engineering" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
               <div className={styles.memberName}>John Smith</div>
               <div className={styles.memberRole}>Head of Engineering</div>
             </div>
             <div className={styles.teamMember}>
-              <div className={styles.memberImage}>[Photo]</div>
+              <div className={styles.memberImage}><Image src="/images/director_portrait_1783437243590.png" alt="Alice Johnson, Director, Young Innovators" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
               <div className={styles.memberName}>Alice Johnson</div>
               <div className={styles.memberRole}>Director, Young Innovators</div>
             </div>
             <div className={styles.teamMember}>
-              <div className={styles.memberImage}>[Photo]</div>
+              <div className={styles.memberImage}><Image src="/images/embedded_lead_portrait_1783437258478.png" alt="Michael Brown, Lead Embedded Systems" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
               <div className={styles.memberName}>Michael Brown</div>
               <div className={styles.memberRole}>Lead Embedded Systems</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className="container">
+          <div className="text-center">
+            <h2>Our Partners</h2>
+            <p>We work with leading organizations to amplify our impact across Africa.</p>
+            <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', marginTop: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <Image src="/images/partners/partner1.jpeg" alt="Partner 1" width={180} height={90} style={{ objectFit: 'contain' }} />
+              <Image src="/images/partners/partner2.jpeg" alt="Partner 2" width={180} height={90} style={{ objectFit: 'contain' }} />
+              <Image src="/images/partners/partner3.jpeg" alt="Partner 3" width={180} height={90} style={{ objectFit: 'contain' }} />
+              <Image src="/images/partners/partner4.jpeg" alt="Partner 4" width={180} height={90} style={{ objectFit: 'contain' }} />
+              <Image src="/images/partners/partner5.jpeg" alt="Partner 5" width={180} height={90} style={{ objectFit: 'contain' }} />
             </div>
           </div>
         </div>

@@ -25,10 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${inter.variable} ${outfit.variable}`} data-scroll-behavior="smooth">
       <body>
         <Navbar />
-        <main style={{ paddingTop: '80px', minHeight: 'calc(100vh - 80px)' }}>
+        <main style={{ minHeight: '100vh' }}>
           {children}
         </main>
         <Footer />

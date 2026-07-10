@@ -1,0 +1,78 @@
+.hero {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(0, 229, 255, 0.05) 0%, transparent 70%);
+}
+
+.section {
+  padding: var(--spacing-16) 0;
+}
+
+.testimonialGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+}
+
+.testimonialCard {
+  background: var(--color-surface);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.quote {
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-6);
+  font-size: 1.1rem;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.authorAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.authorName {
+  font-weight: bold;
+}
+
+.authorRole {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.partnerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+  align-items: center;
+  text-align: center;
+}
+
+.partnerLogo {
+  padding: var(--spacing-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  font-weight: bold;
+  color: var(--color-text-muted);
+  transition: transform var(--transition-base);
+}
+
+.partnerLogo:hover {
+  transform: translateY(-5px);
+  color: var(--color-primary);
+}

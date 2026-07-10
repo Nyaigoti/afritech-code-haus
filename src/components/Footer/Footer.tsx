@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -7,11 +8,13 @@ export function Footer() {
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.column}>
-            <h4>AFRITECH <span style={{color: 'var(--color-primary)'}}>CODE HAUS</span></h4>
+            <Link href="/" style={{ display: 'inline-block', marginBottom: '1rem', marginLeft: '-4rem' }}>
+              <Image src="/images/afritech_logo.png" alt="Afritech Code Haus Logo" width={375} height={128} style={{ objectFit: 'contain' }} />
+            </Link>
             <p>Innovate. Build. Transform.</p>
             <p>Delivering software and embedded systems solutions while empowering young innovators to solve real-world challenges.</p>
           </div>
-          
+
           <div className={styles.column}>
             <h4>Quick Links</h4>
             <ul className={styles.links}>

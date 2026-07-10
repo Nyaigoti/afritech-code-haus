@@ -1,7 +1,62 @@
 import { Button } from '@/components/Button/Button';
 import styles from './page.module.css';
+import Image from 'next/image';
+import { client } from '@/sanity/lib/client';
+import { groq } from 'next-sanity';
 
-export default function Home() {
+export const revalidate = 60; // Revalidate the page every 60 seconds
+
+export default async function Home() {
+  // Fetch from Sanity
+  const sanityProjects = await client.fetch(groq`*[_type == "project"][0...3]{
+    _id,
+    title,
+    description,
+    "imageUrl": image.asset->url,
+    category
+  }`);
+
+  const sanityPartners = await client.fetch(groq`*[_type == "partner"]{
+    _id,
+    name,
+    "logoUrl": logo.asset->url,
+    website
+  }`);
+
+  // Fallback data if Sanity is empty
+  const fallbackProjects = [
+    {
+      _id: 'fallback_1',
+      title: 'AgriTech IoT',
+      description: 'An embedded systems solution for automated farm monitoring and irrigation.',
+      imageUrl: '/images/smart_irrigation_1783437546554.png'
+    },
+    {
+      _id: 'fallback_2',
+      title: 'Bee Hive Monitor',
+      description: 'An ESP32-based system tracking hive temperature and humidity, transmitting data remotely via GPRS/MQTT.',
+      imageUrl: '/images/bee_hive_monitor.png'
+    },
+    {
+      _id: 'fallback_3',
+      title: 'Air Quality Monitor',
+      description: 'An IoT device monitoring temperature, humidity, and gas levels, with real-time syncing to the Blynk platform.',
+      imageUrl: '/images/air_quality_monitor.png'
+    }
+  ];
+
+  const fallbackPartners = [
+    { _id: 'p1', logoUrl: '/images/partners/partner1.jpeg', name: 'Partner 1' },
+    { _id: 'p2', logoUrl: '/images/partners/partner2.jpeg', name: 'Partner 2' },
+    { _id: 'p3', logoUrl: '/images/partners/partner3.jpeg', name: 'Partner 3' },
+    { _id: 'p4', logoUrl: '/images/partners/partner4.jpeg', name: 'Partner 4' },
+    { _id: 'p5', logoUrl: '/images/partners/partner5.jpeg', name: 'Partner 5' },
+  ];
+
+  const displayProjects = sanityProjects && sanityProjects.length > 0 ? sanityProjects : fallbackProjects;
+  const displayPartners = sanityPartners && sanityPartners.length > 0 ? sanityPartners : fallbackPartners;
+  const carouselPartners = [...displayPartners, ...displayPartners]; // duplicate for smooth scrolling
+
   return (
     <>
       <section className={styles.hero}>
@@ -22,10 +77,10 @@ export default function Home() {
           <div className={styles.whoWeAreContent}>
             <h2>Who We Are</h2>
             <p>
-              Afritech Code Haus is an innovation-driven technology company dedicated to shaping the future of Africa through cutting-edge engineering and youth empowerment. Our mission is to bridge the gap between technology and community development, fostering a new generation of leaders.
+              Afritech Code Haus is a technology engineering firm and an innovation ecosystem. We build reliable software and embedded systems for businesses and governments, while simultaneously running programs that train and empower Africa's next generation of tech innovators.
             </p>
             <p>
-              Our vision is to be the premier catalyst for technological advancement and innovation across the continent, building sustainable solutions that matter.
+              By combining professional technical services with youth development initiatives, we help organizations solve complex challenges today while investing in the talent of tomorrow.
             </p>
             <div className={styles.tagline}>Innovate. Build. Transform.</div>
           </div>
@@ -124,6 +179,14 @@ export default function Home() {
               <div className={styles.metricValue}>10k+</div>
               <div className={styles.metricLabel}>Trees Planted</div>
             </div>
+            <div>
+              <div className={styles.metricValue}>500+</div>
+              <div className={styles.metricLabel}>Summit Participants</div>
+            </div>
+            <div>
+              <div className={styles.metricValue}>20+</div>
+              <div className={styles.metricLabel}>Partners Onboarded</div>
+            </div>
           </div>
         </div>
       </section>
@@ -136,29 +199,17 @@ export default function Home() {
           </div>
           
           <div className={styles.projectsGrid}>
-            <div className={styles.projectCard}>
-              <div className={styles.projectImage}>[Smart Irrigation System]</div>
-              <div className={styles.projectInfo}>
-                <h3>AgriTech IoT</h3>
-                <p>An embedded systems solution for automated farm monitoring and irrigation.</p>
+            {displayProjects.map((project: any) => (
+              <div key={project._id} className={styles.projectCard}>
+                <div className={styles.projectImage}>
+                  <Image src={project.imageUrl} alt={project.title} width={400} height={200} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
+                </div>
+                <div className={styles.projectInfo}>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
               </div>
-            </div>
-            
-            <div className={styles.projectCard}>
-              <div className={styles.projectImage}>[School Management App]</div>
-              <div className={styles.projectInfo}>
-                <h3>EduPortal App</h3>
-                <p>A comprehensive mobile app connecting parents, teachers, and students.</p>
-              </div>
-            </div>
-
-            <div className={styles.projectCard}>
-              <div className={styles.projectImage}>[Student Project]</div>
-              <div className={styles.projectInfo}>
-                <h3>Eco-Bin (Student Built)</h3>
-                <p>A smart waste sorting bin built by young innovators during the summer boot camp.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -170,12 +221,14 @@ export default function Home() {
             <p>Collaborating with industry leaders to drive change.</p>
           </div>
           
-          <div className={styles.partnersGrid}>
-            <div className={styles.partnerLogo}>Partner A</div>
-            <div className={styles.partnerLogo}>University B</div>
-            <div className={styles.partnerLogo}>Tech Sponsor C</div>
-            <div className={styles.partnerLogo}>NGO D</div>
-            <div className={styles.partnerLogo}>Corporate E</div>
+          <div className={styles.carouselContainer}>
+            <div className={styles.carouselTrack}>
+              {carouselPartners.map((partner: any, idx: number) => (
+                <div key={`${partner._id}-${idx}`} className={styles.partnerLogo}>
+                  <Image src={partner.logoUrl} alt={partner.name} width={150} height={80} style={{ objectFit: 'contain' }} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
