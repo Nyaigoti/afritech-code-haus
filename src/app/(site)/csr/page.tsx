@@ -1,17 +1,33 @@
 import styles from './csr.module.css';
 import { Button } from '@/components/Button/Button';
 import Image from 'next/image';
+import { client } from '@/sanity/lib/client';
+import { getGalleryQuery, getStatsQuery } from '@/sanity/lib/queries';
+
 export const metadata = {
   title: 'Tree Planting CSR | Afritech Code Haus',
   description: 'Our commitment to environmental sustainability through the Afritech Tree Planting initiative.',
 };
 
-export default function CSR() {
+export const revalidate = 60;
+
+export default async function CSR() {
+  const gallery = await client.fetch(getGalleryQuery('csr'));
+  const stats = await client.fetch(getStatsQuery('csr'));
+
+  const fallbackStats = [
+    { _id: 's1', value: '10,000+', title: 'Trees Planted' },
+    { _id: 's2', value: '15', title: 'Communities Impacted' },
+    { _id: 's3', value: '500+', title: 'Volunteers Engaged' },
+  ];
+
+  const displayStats = stats && stats.length > 0 ? stats : fallbackStats;
+
   return (
     <>
       <header className={styles.hero}>
         <div className="container">
-          <h1>Tree Planting <span style={{ color: '#22c55e' }}>Day</span></h1>
+          <h1>AfriTech <span style={{ color: '#22c55e' }}>Tree Planting Day</span></h1>
           <div style={{ fontSize: '2.5rem', color: '#22c55e', marginBottom: '1rem', fontWeight: 'bold', letterSpacing: '-0.02em' }}>#TreesForSTEM</div>
           <p style={{ maxWidth: '700px', margin: '0 auto', color: 'var(--color-text-muted)', fontSize: '1.25rem' }}>
             Building a sustainable future. We believe that technological innovation must go hand-in-hand with environmental responsibility.
@@ -73,18 +89,12 @@ export default function CSR() {
             <h2>Impact Statistics</h2>
           </div>
           <div className={styles.statsGrid}>
-            <div className={styles.statCard}>
-              <div className={styles.statValue}>10,000+</div>
-              <div className={styles.statLabel}>Trees Planted</div>
-            </div>
-            <div className={styles.statCard}>
-              <div className={styles.statValue}>15</div>
-              <div className={styles.statLabel}>Communities Impacted</div>
-            </div>
-            <div className={styles.statCard}>
-              <div className={styles.statValue}>500+</div>
-              <div className={styles.statLabel}>Volunteers Engaged</div>
-            </div>
+            {displayStats.map((stat: any) => (
+              <div key={stat._id} className={styles.statCard}>
+                <div className={styles.statValue}>{stat.value}</div>
+                <div className={styles.statLabel}>{stat.title}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -95,12 +105,30 @@ export default function CSR() {
             <h2>Gallery</h2>
             <p>Moments from our recent tree planting days.</p>
           </div>
-          
+
           <div className={styles.galleryGrid}>
-            <div className={styles.galleryImage}>[Image Placeholder]</div>
-            <div className={styles.galleryImage}>[Image Placeholder]</div>
-            <div className={styles.galleryImage}>[Image Placeholder]</div>
-            <div className={styles.galleryImage}>[Image Placeholder]</div>
+            {gallery && gallery.length > 0 ? (
+              gallery.map((item: any) => (
+                <div key={item._id} className={styles.galleryImage} style={{ position: 'relative', overflow: 'hidden' }}>
+                  {item.imageUrl && (
+                    <Image
+                      src={item.imageUrl}
+                      alt={item.title || 'Gallery image'}
+                      width={item.metadata?.dimensions?.width || 800}
+                      height={item.metadata?.dimensions?.height || 600}
+                      style={{ width: '100%', height: 'auto', display: 'block' }}
+                    />
+                  )}
+                </div>
+              ))
+            ) : (
+              <>
+                <div className={styles.galleryImage}>[Image Placeholder]</div>
+                <div className={styles.galleryImage}>[Image Placeholder]</div>
+                <div className={styles.galleryImage}>[Image Placeholder]</div>
+                <div className={styles.galleryImage}>[Image Placeholder]</div>
+              </>
+            )}
           </div>
         </div>
       </section>

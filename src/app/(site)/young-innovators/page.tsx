@@ -1,12 +1,20 @@
 import styles from './young-innovators.module.css';
 import { Button } from '@/components/Button/Button';
+import Image from 'next/image';
+import { client } from '@/sanity/lib/client';
+import { getStudentProjectsQuery, getGalleryQuery } from '@/sanity/lib/queries';
 
 export const metadata = {
   title: 'Young Innovators | Afritech Code Haus',
   description: 'Empowering the next generation of African problem solvers through hands-on engineering, software development, and innovation programs.',
 };
 
-export default function YoungInnovators() {
+export const revalidate = 60;
+
+export default async function YoungInnovators() {
+  const studentProjects = await client.fetch(getStudentProjectsQuery);
+  const gallery = await client.fetch(getGalleryQuery('innovators'));
+
   return (
     <>
       <header className={styles.hero}>
@@ -89,10 +97,52 @@ export default function YoungInnovators() {
             <h2>Student Projects</h2>
             <p>Explore some of the incredible solutions built by our students.</p>
           </div>
-          <div className={styles.grid}>
-            <div className={styles.phaseCard}>[Project 1 Placeholder]</div>
-            <div className={styles.phaseCard}>[Project 2 Placeholder]</div>
-            <div className={styles.phaseCard}>[Project 3 Placeholder]</div>
+          <div className={styles.projectsGrid}>
+            {studentProjects && studentProjects.length > 0 ? (
+              studentProjects.map((project: any) => (
+                <div key={project._id} className={styles.phaseCard} style={{ overflow: 'hidden', padding: 0 }}>
+                  {project.imageUrl && (
+                    <div style={{ position: 'relative', width: '100%', height: '200px' }}>
+                      <Image src={project.imageUrl} alt={project.title} fill style={{ objectFit: 'cover' }} />
+                    </div>
+                  )}
+                  <div style={{ padding: '1.5rem' }}>
+                    <h3 style={{ marginTop: '0' }}>{project.title}</h3>
+                    <p>{project.description}</p>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <>
+                <div className={styles.phaseCard} style={{ overflow: 'hidden', padding: 0 }}>
+                  <div style={{ position: 'relative', width: '100%', height: '200px' }}>
+                    <Image src="/images/projects/scratch_eco_warrior_v3.png" alt="Eco Warrior Sorting Game" fill style={{ objectFit: 'cover' }} />
+                  </div>
+                  <div style={{ padding: '1.5rem' }}>
+                    <h3 style={{ marginTop: '0' }}>Eco Warrior Sort</h3>
+                    <p>A fun block-programmed game where players sort recycling into the correct bins. Teaches conditional logic and environmental awareness.</p>
+                  </div>
+                </div>
+                <div className={styles.phaseCard} style={{ overflow: 'hidden', padding: 0 }}>
+                  <div style={{ position: 'relative', width: '100%', height: '200px' }}>
+                    <Image src="/images/projects/scratch_space_math_v3.png" alt="Space Math Animation" fill style={{ objectFit: 'cover' }} />
+                  </div>
+                  <div style={{ padding: '1.5rem' }}>
+                    <h3 style={{ marginTop: '0' }}>Astro Math Explorer</h3>
+                    <p>An interactive space animation. The rocket only launches when the user inputs the correct math answers, using Scratch variables and loops.</p>
+                  </div>
+                </div>
+                <div className={styles.phaseCard} style={{ overflow: 'hidden', padding: 0 }}>
+                  <div style={{ position: 'relative', width: '100%', height: '200px' }}>
+                    <Image src="/images/projects/scratch_virtual_pet_v3.png" alt="Virtual Pet Dog" fill style={{ objectFit: 'cover' }} />
+                  </div>
+                  <div style={{ padding: '1.5rem' }}>
+                    <h3 style={{ marginTop: '0' }}>Virtual Puppy Pet</h3>
+                    <p>A 2D interactive pet simulation. The dog reacts to clicks and keyboard inputs with barks and animations. Uses event listeners and broadcast messages.</p>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -115,11 +165,29 @@ export default function YoungInnovators() {
             <h2>Gallery</h2>
             <p>Our innovators in action.</p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginTop: '2rem' }}>
-            <div style={{ background: 'var(--color-background)', height: '150px', borderRadius: '8px' }}>[Image]</div>
-            <div style={{ background: 'var(--color-background)', height: '150px', borderRadius: '8px' }}>[Image]</div>
-            <div style={{ background: 'var(--color-background)', height: '150px', borderRadius: '8px' }}>[Image]</div>
-            <div style={{ background: 'var(--color-background)', height: '150px', borderRadius: '8px' }}>[Image]</div>
+          <div className={styles.galleryGrid}>
+            {gallery && gallery.length > 0 ? (
+              gallery.map((item: any) => (
+                <div key={item._id} className={styles.galleryImage}>
+                  {item.imageUrl && (
+                    <Image 
+                      src={item.imageUrl} 
+                      alt={item.title || 'Gallery image'} 
+                      width={item.metadata?.dimensions?.width || 800}
+                      height={item.metadata?.dimensions?.height || 600}
+                      style={{ width: '100%', height: 'auto', display: 'block' }} 
+                    />
+                  )}
+                </div>
+              ))
+            ) : (
+              <>
+                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
+                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
+                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
+                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
+              </>
+            )}
           </div>
         </div>
       </section>

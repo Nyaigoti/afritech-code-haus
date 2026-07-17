@@ -64,13 +64,15 @@ export const getGalleryQuery = (category?: string) => {
     return groq`*[_type == "gallery" && category == "${category}"] | order(_createdAt desc) {
       _id,
       title,
-      "imageUrl": image.asset->url
+      "imageUrl": image.asset->url,
+      "metadata": image.asset->metadata
     }`
   }
   return groq`*[_type == "gallery"] | order(_createdAt desc) {
     _id,
     title,
     category,
-    "imageUrl": image.asset->url
+    "imageUrl": image.asset->url,
+    "metadata": image.asset->metadata
   }`
 }

@@ -30,6 +30,25 @@
   }
 }
 
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-8);
+}
+
+@media (max-width: 1024px) {
+  .projectsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .phaseCard {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
@@ -61,4 +80,38 @@
   text-align: center;
   background: radial-gradient(circle at center, rgba(0, 229, 255, 0.1) 0%, transparent 60%);
   padding: var(--spacing-16) 0;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-8);
+}
+
+@media (min-width: 768px) {
+  .galleryGrid {
+    display: block;
+    column-count: 2;
+    column-gap: var(--spacing-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .galleryGrid {
+    display: block;
+    column-count: 3;
+    column-gap: var(--spacing-4);
+  }
+}
+
+
+.galleryImage {
+  display: block;
+  margin-bottom: var(--spacing-4);
+  break-inside: avoid;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
 }

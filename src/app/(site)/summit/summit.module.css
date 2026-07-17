@@ -44,3 +44,23 @@
   border-radius: var(--radius-lg);
   margin-top: var(--spacing-8);
 }
+
+.sponsorsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-items: center;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .sponsorsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

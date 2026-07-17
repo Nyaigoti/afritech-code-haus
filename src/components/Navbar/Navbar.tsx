@@ -23,10 +23,10 @@ export function Navbar() {
         <Link href="/" className={styles.logo} onClick={closeMenu}>
           <Image src="/images/afritech_logo.png" alt="Afritech Code Haus Logo" width={320} height={100} style={{ objectFit: 'contain' }} priority />
         </Link>
-        
-        <button 
-          className={styles.mobileMenuBtn} 
-          onClick={toggleMenu} 
+
+        <button
+          className={styles.mobileMenuBtn}
+          onClick={toggleMenu}
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
         >
@@ -42,8 +42,8 @@ export function Navbar() {
               <span className={styles.navLink} style={{ cursor: 'pointer' }}>Programs ▾</span>
               <ul className={styles.dropdownMenu}>
                 <li><Link href="/young-innovators" className={styles.dropdownItem} onClick={closeMenu}>AfriTech Young Innovators</Link></li>
-                <li><Link href="/summit" className={styles.dropdownItem} onClick={closeMenu}>Young African Innovators Summit</Link></li>
-                <li><Link href="/csr" className={styles.dropdownItem} onClick={closeMenu}>Tree Planting Day</Link></li>
+                <li><Link href="/summit" className={styles.dropdownItem} onClick={closeMenu}>Young Innovators Summit</Link></li>
+                <li><Link href="/csr" className={styles.dropdownItem} onClick={closeMenu}>AfriTech Tree Planting Day</Link></li>
               </ul>
             </li>
             <li><Link href="/impact" className={styles.navLink} onClick={closeMenu}>Impact</Link></li>

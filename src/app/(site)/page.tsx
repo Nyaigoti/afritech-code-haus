@@ -23,6 +23,12 @@ export default async function Home() {
     website
   }`);
 
+  const sanityStats = await client.fetch(groq`*[_type == "stats"] | order(order asc) {
+    _id,
+    title,
+    value
+  }`);
+
   // Fallback data if Sanity is empty
   const fallbackProjects = [
     {
@@ -53,8 +59,18 @@ export default async function Home() {
     { _id: 'p5', logoUrl: '/images/partners/partner5.jpeg', name: 'Partner 5' },
   ];
 
+  const fallbackStats = [
+    { _id: 's1', value: '5k+', title: 'Learners Reached' },
+    { _id: 's2', value: '120+', title: 'Schools Engaged' },
+    { _id: 's3', value: '50+', title: 'Projects Built' },
+    { _id: 's4', value: '10k+', title: 'Trees Planted' },
+    { _id: 's5', value: '500+', title: 'Summit Participants' },
+    { _id: 's6', value: '20+', title: 'Partners Onboarded' },
+  ];
+
   const displayProjects = sanityProjects && sanityProjects.length > 0 ? sanityProjects : fallbackProjects;
   const displayPartners = sanityPartners && sanityPartners.length > 0 ? sanityPartners : fallbackPartners;
+  const displayStats = sanityStats && sanityStats.length > 0 ? sanityStats : fallbackStats;
   const carouselPartners = [...displayPartners, ...displayPartners]; // duplicate for smooth scrolling
 
   return (
@@ -163,30 +179,12 @@ export default async function Home() {
       <section className={`section ${styles.metrics}`}>
         <div className="container">
           <div className={styles.metricsGrid}>
-            <div>
-              <div className={styles.metricValue}>5k+</div>
-              <div className={styles.metricLabel}>Learners Reached</div>
-            </div>
-            <div>
-              <div className={styles.metricValue}>120+</div>
-              <div className={styles.metricLabel}>Schools Engaged</div>
-            </div>
-            <div>
-              <div className={styles.metricValue}>50+</div>
-              <div className={styles.metricLabel}>Projects Built</div>
-            </div>
-            <div>
-              <div className={styles.metricValue}>10k+</div>
-              <div className={styles.metricLabel}>Trees Planted</div>
-            </div>
-            <div>
-              <div className={styles.metricValue}>500+</div>
-              <div className={styles.metricLabel}>Summit Participants</div>
-            </div>
-            <div>
-              <div className={styles.metricValue}>20+</div>
-              <div className={styles.metricLabel}>Partners Onboarded</div>
-            </div>
+            {displayStats.map((stat: any) => (
+              <div key={stat._id}>
+                <div className={styles.metricValue}>{stat.value}</div>
+                <div className={styles.metricLabel}>{stat.title}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -225,7 +223,7 @@ export default async function Home() {
             <div className={styles.carouselTrack}>
               {carouselPartners.map((partner: any, idx: number) => (
                 <div key={`${partner._id}-${idx}`} className={styles.partnerLogo}>
-                  <Image src={partner.logoUrl} alt={partner.name} width={150} height={80} style={{ objectFit: 'contain' }} />
+                  <Image src={partner.logoUrl} alt={partner.name} width={150} height={80} style={{ objectFit: 'contain', width: '150px', height: '80px' }} />
                 </div>
               ))}
             </div>

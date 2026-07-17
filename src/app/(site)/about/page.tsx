@@ -1,12 +1,25 @@
 import styles from './about.module.css';
 import Image from 'next/image';
+import { client } from '@/sanity/lib/client';
+import { getPartnersQuery } from '@/sanity/lib/queries';
 
 export const metadata = {
   title: 'About Us | Afritech Code Haus',
   description: 'Learn about Afritech Code Haus, our mission, vision, and the team driving technological innovation and youth empowerment in Africa.',
 };
 
-export default function About() {
+export const revalidate = 60;
+
+export default async function About() {
+  const allPartners = await client.fetch(getPartnersQuery());
+  const fallbackPartners = [
+    '/images/partners/partner1.jpeg',
+    '/images/partners/partner2.jpeg',
+    '/images/partners/partner3.jpeg',
+    '/images/partners/partner4.jpeg',
+    '/images/partners/partner5.jpeg',
+  ];
+
   return (
     <>
       <header className={styles.hero}>
@@ -108,12 +121,18 @@ export default function About() {
           <div className="text-center">
             <h2>Our Partners</h2>
             <p>We work with leading organizations to amplify our impact across Africa.</p>
-            <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', marginTop: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <Image src="/images/partners/partner1.jpeg" alt="Partner 1" width={180} height={90} style={{ objectFit: 'contain' }} />
-              <Image src="/images/partners/partner2.jpeg" alt="Partner 2" width={180} height={90} style={{ objectFit: 'contain' }} />
-              <Image src="/images/partners/partner3.jpeg" alt="Partner 3" width={180} height={90} style={{ objectFit: 'contain' }} />
-              <Image src="/images/partners/partner4.jpeg" alt="Partner 4" width={180} height={90} style={{ objectFit: 'contain' }} />
-              <Image src="/images/partners/partner5.jpeg" alt="Partner 5" width={180} height={90} style={{ objectFit: 'contain' }} />
+            <div className={styles.sponsorsGrid}>
+              {allPartners && allPartners.length > 0 ? (
+                allPartners.map((partner: any) => (
+                  partner.logoUrl && (
+                    <Image key={partner._id} src={partner.logoUrl} alt={partner.name} width={180} height={90} className={styles.sponsorImage} />
+                  )
+                ))
+              ) : (
+                fallbackPartners.map((img, idx) => (
+                  <Image key={idx} src={img} alt={`Partner ${idx + 1}`} width={180} height={90} className={styles.sponsorImage} />
+                ))
+              )}
             </div>
           </div>
         </div>

@@ -83,6 +83,51 @@
   text-align: center;
 }
 
+.industriesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-8);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .industriesGrid {
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 2rem;
+  }
+}
+
+.industryCard {
+  padding: 1rem;
+  background: var(--color-surface);
+  border-radius: 8px;
+  min-width: 0;
+  word-wrap: break-word;
+}
+
+.industryIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.industryCard h3 {
+  font-size: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .industryCard {
+    padding: 2rem;
+  }
+  .industryIcon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .industryCard h3 {
+    font-size: 1.5rem; /* Or whatever default was */
+  }
+}
+
 .processStep {
   position: relative;
 }

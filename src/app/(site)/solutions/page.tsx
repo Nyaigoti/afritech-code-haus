@@ -65,22 +65,22 @@ export default function Solutions() {
             <h2>Industries Served</h2>
             <p>Tailored technology solutions across key sectors.</p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))', gap: '2rem', marginTop: '2rem', textAlign: 'center' }}>
-            <div style={{ padding: '2rem', background: 'var(--color-surface)', borderRadius: '8px' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>🏛️</div>
+          <div className={styles.industriesGrid}>
+            <div className={styles.industryCard}>
+              <div className={styles.industryIcon}>🏛️</div>
               <h3>Government</h3>
             </div>
-            <div style={{ padding: '2rem', background: 'var(--color-surface)', borderRadius: '8px' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>🤝</div>
+            <div className={styles.industryCard}>
+              <div className={styles.industryIcon}>🤝</div>
               <h3>NGOs</h3>
             </div>
-            <div style={{ padding: '2rem', background: 'var(--color-surface)', borderRadius: '8px' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>🎓</div>
+            <div className={styles.industryCard}>
+              <div className={styles.industryIcon}>🎓</div>
               <h3>Education</h3>
             </div>
-            <div style={{ padding: '2rem', background: 'var(--color-surface)', borderRadius: '8px' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>💼</div>
-              <h3>Businesses/Corporate</h3>
+            <div className={styles.industryCard}>
+              <div className={styles.industryIcon}>💼</div>
+              <h3>Businesses / Corporate</h3>
             </div>
           </div>
         </div>

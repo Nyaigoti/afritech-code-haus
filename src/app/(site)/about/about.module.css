@@ -77,3 +77,49 @@
   color: var(--color-primary);
   font-size: 0.9rem;
 }
+
+.sponsorsGrid {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sponsorImage {
+  object-fit: contain;
+  width: 180px;
+  height: 90px;
+}
+
+@media (max-width: 768px) {
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-4);
+  }
+
+  .memberImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-width: 150px;
+  }
+
+  .memberName {
+    font-size: 1rem;
+  }
+
+  .sponsorsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
+    justify-items: center;
+  }
+
+  .sponsorImage {
+    width: 100%;
+    height: auto;
+    max-width: 120px;
+  }
+}

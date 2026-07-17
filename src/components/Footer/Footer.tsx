@@ -28,9 +28,9 @@ export function Footer() {
           <div className={styles.column}>
             <h4>Programs</h4>
             <ul className={styles.links}>
-              <li><Link href="/young-innovators">Young Innovators</Link></li>
-              <li><Link href="/summit">Innovators Summit</Link></li>
-              <li><Link href="/tree-planting">Tree Planting Day</Link></li>
+              <li><Link href="/young-innovators">AfriTech Young Innovators</Link></li>
+              <li><Link href="/summit">Young African Innovators Summit</Link></li>
+              <li><Link href="/csr">Tree Planting Day</Link></li>
             </ul>
           </div>
 
