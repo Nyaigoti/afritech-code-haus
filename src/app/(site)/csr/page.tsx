@@ -107,28 +107,24 @@ export default async function CSR() {
           </div>
 
           <div className={styles.galleryGrid}>
-            {gallery && gallery.length > 0 ? (
-              gallery.map((item: any) => (
-                <div key={item._id} className={styles.galleryImage} style={{ position: 'relative', overflow: 'hidden' }}>
-                  {item.imageUrl && (
-                    <Image
-                      src={item.imageUrl}
-                      alt={item.title || 'Gallery image'}
-                      width={item.metadata?.dimensions?.width || 800}
-                      height={item.metadata?.dimensions?.height || 600}
-                      style={{ width: '100%', height: 'auto', display: 'block' }}
-                    />
-                  )}
-                </div>
-              ))
-            ) : (
-              <>
-                <div className={styles.galleryImage}>[Image Placeholder]</div>
-                <div className={styles.galleryImage}>[Image Placeholder]</div>
-                <div className={styles.galleryImage}>[Image Placeholder]</div>
-                <div className={styles.galleryImage}>[Image Placeholder]</div>
-              </>
-            )}
+            {(gallery && gallery.length > 0 ? gallery : [
+              { _id: 'fg1', imageUrl: '/images/csr_gallery1.png', title: 'Community Tree Planting Day' },
+              { _id: 'fg2', imageUrl: '/images/csr_about.png', title: 'Student Reforestation Workshop' },
+              { _id: 'fg3', imageUrl: '/images/csr_activities.png', title: 'Planting Native Saplings' },
+              { _id: 'fg4', imageUrl: '/images/csr_why_trees.png', title: 'Greening Schools & Local Communities' },
+            ]).map((item: any) => (
+              <div key={item._id} className={styles.galleryImage} style={{ position: 'relative', overflow: 'hidden', borderRadius: '12px', height: '260px' }}>
+                {item.imageUrl && (
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.title || 'CSR Tree Planting Event'}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    style={{ objectFit: 'cover' }}
+                  />
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>

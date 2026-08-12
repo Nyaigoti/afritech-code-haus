@@ -64,6 +64,33 @@
 
 .dropdown {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dropdownToggle {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color var(--transition-fast);
+}
+
+.dropdownToggle:hover {
+  color: var(--color-primary);
+}
+
+.dropdownArrow {
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
 }
 
 .dropdownMenu {
@@ -71,30 +98,33 @@
   top: 100%;
   left: 0;
   background-color: var(--color-surface);
-  min-width: 220px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  min-width: 240px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-md);
   padding: var(--spacing-2) 0;
   display: none;
   flex-direction: column;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   list-style: none;
+  z-index: 105;
 }
 
-.dropdown:hover .dropdownMenu {
+.dropdown:hover .dropdownMenu,
+.dropdownMenuOpen {
   display: flex;
 }
 
 .dropdownItem {
-  padding: var(--spacing-2) var(--spacing-4);
+  padding: 0.75rem 1.25rem;
   display: block;
   color: var(--color-text-muted);
+  font-size: 0.95rem;
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .dropdownItem:hover {
   color: var(--color-primary);
-  background-color: var(--color-surface-hover);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .mobileMenuBtn {
@@ -164,6 +194,8 @@
     top: 80px;
     left: 0;
     width: 100%;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
     background-color: var(--color-surface);
     flex-direction: column;
     padding: var(--spacing-8) var(--spacing-6);
@@ -204,14 +236,16 @@
     position: static;
     display: none;
     box-shadow: none;
-    background: none;
-    border: none;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
     width: 100%;
     text-align: center;
-    padding-top: var(--spacing-2);
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
   }
 
-  .dropdown:hover .dropdownMenu {
-    display: flex;
+  .dropdownMenuOpen {
+    display: flex !important;
   }
 }

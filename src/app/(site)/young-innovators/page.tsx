@@ -166,28 +166,24 @@ export default async function YoungInnovators() {
             <p>Our innovators in action.</p>
           </div>
           <div className={styles.galleryGrid}>
-            {gallery && gallery.length > 0 ? (
-              gallery.map((item: any) => (
-                <div key={item._id} className={styles.galleryImage}>
-                  {item.imageUrl && (
-                    <Image 
-                      src={item.imageUrl} 
-                      alt={item.title || 'Gallery image'} 
-                      width={item.metadata?.dimensions?.width || 800}
-                      height={item.metadata?.dimensions?.height || 600}
-                      style={{ width: '100%', height: 'auto', display: 'block' }} 
-                    />
-                  )}
-                </div>
-              ))
-            ) : (
-              <>
-                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
-                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
-                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
-                <div className={styles.galleryImage} style={{ height: '150px' }}>[Image]</div>
-              </>
-            )}
+            {(gallery && gallery.length > 0 ? gallery : [
+              { _id: 'ig1', imageUrl: '/images/innovators_gallery1.png', title: 'IoT Robotics Workshop' },
+              { _id: 'ig2', imageUrl: '/images/student_ecobin_1783437572685.png', title: 'Smart Eco Bin Prototype' },
+              { _id: 'ig3', imageUrl: '/images/edu_portal_1783437559787.png', title: 'Interactive Learning Platform' },
+              { _id: 'ig4', imageUrl: '/images/hardware_mockup_1783437179699.png', title: 'Embedded Systems Lab Session' },
+            ]).map((item: any) => (
+              <div key={item._id} className={styles.galleryImage} style={{ position: 'relative', overflow: 'hidden', borderRadius: '12px', height: '240px' }}>
+                {item.imageUrl && (
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.title || 'Young Innovators in Action'}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    style={{ objectFit: 'cover' }}
+                  />
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>

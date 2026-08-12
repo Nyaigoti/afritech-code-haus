@@ -5,7 +5,7 @@ import { getPartnersQuery } from '@/sanity/lib/queries';
 
 export const metadata = {
   title: 'About Us | Afritech Code Haus',
-  description: 'Learn about Afritech Code Haus, our mission, vision, and the team driving technological innovation and youth empowerment in Africa.',
+  description: 'Learn about Afritech Code Haus, our mission, vision, and driving technological innovation and youth empowerment in Africa.',
 };
 
 export const revalidate = 60;
@@ -80,38 +80,6 @@ export default async function About() {
             <p>
               Afritech Code Haus operates as a single, unified ecosystem. While our core business is delivering enterprise-grade engineering solutions, we seamlessly integrate our youth empowerment arm, the Afritech Young Innovators, and our environmental commitment, the Tree Planting CSR. The Young African Innovators Summit serves as the pinnacle event bringing this entire ecosystem together.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${styles.section} ${styles.bgSurface}`} style={{ backgroundColor: 'var(--color-surface)' }}>
-        <div className="container">
-          <div className="text-center">
-            <h2>Leadership Team</h2>
-            <p>Meet the minds behind Afritech Code Haus.</p>
-          </div>
-
-          <div className={styles.teamGrid}>
-            <div className={styles.teamMember}>
-              <div className={styles.memberImage}><Image src="/images/ceo_portrait_1783437192407.png" alt="Jane Doe, Founder & CEO" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
-              <div className={styles.memberName}>Jane Doe</div>
-              <div className={styles.memberRole}>Founder & CEO</div>
-            </div>
-            <div className={styles.teamMember}>
-              <div className={styles.memberImage}><Image src="/images/engineer_portrait_1783437228795.png" alt="John Smith, Head of Engineering" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
-              <div className={styles.memberName}>John Smith</div>
-              <div className={styles.memberRole}>Head of Engineering</div>
-            </div>
-            <div className={styles.teamMember}>
-              <div className={styles.memberImage}><Image src="/images/director_portrait_1783437243590.png" alt="Alice Johnson, Director, Young Innovators" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
-              <div className={styles.memberName}>Alice Johnson</div>
-              <div className={styles.memberRole}>Director, Young Innovators</div>
-            </div>
-            <div className={styles.teamMember}>
-              <div className={styles.memberImage}><Image src="/images/embedded_lead_portrait_1783437258478.png" alt="Michael Brown, Lead Embedded Systems" width={300} height={300} style={{ objectFit: 'cover', width: '100%', height: '100%' }} /></div>
-              <div className={styles.memberName}>Michael Brown</div>
-              <div className={styles.memberRole}>Lead Embedded Systems</div>
-            </div>
           </div>
         </div>
       </section>
